@@ -1,4 +1,6 @@
 # https://developers.cloudflare.com/workers/static-assets/headers
+# Rules whose paths overlap get their headers merged, so keep the paths below
+# disjoint: no catch-all rule.
 
 # Vite fingerprints everything under /assets, so it can be cached forever.
 /assets/*
@@ -8,3 +10,36 @@
 # and need an explicit, shorter max-age.
 /imgs/*
   Cache-Control: public,max-age=86400
+
+# The pages carry their CSS inline, so a repeat visit within the hour needs no
+# request at all, and for a day after that it is served from cache while it
+# revalidates in the background. The cost is that a deploy can take up to an
+# hour (one more stale view after that) to reach someone who visited recently.
+# The fonts a stale page points at are fingerprinted and cached for a year, and
+# fall back to system fonts if they are gone.
+#
+# Workers serves the pages at / and /404 and redirects /index.html and
+# /404.html there, so both spellings are listed. A miss answered with the 404
+# page matches no rule here and keeps the platform default (max-age=0,
+# must-revalidate), which is what a 404 should have.
+/
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/index.html
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/404
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/404.html
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/robots.txt
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+/sitemap.xml
+  Cache-Control: public,max-age=3600,stale-while-revalidate=86400
+
+# Fixed names, but they change only with the branding (generate-og), so a day
+# is fine, like /imgs.
+/favicon.svg
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/apple-touch-icon.png
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/og.png
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
