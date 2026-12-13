@@ -112,9 +112,14 @@ Every secondary link (Discord, GitHub, Buy me a coffee) uses the same `.link`
 style; keep new ones consistent with it rather than turning one into a button.
 
 `src/fonts/` holds latin-only subsets of Sofia Sans and Sofia Sans Extra
-Condensed (SIL OFL, licence alongside). They are referenced from
-`src/style.css` so Vite fingerprints them, and the headline face is preloaded
-from both HTML entries — keep that `href` pointing at the same file.
+Condensed (SIL OFL, licence alongside), with the weight axis narrowed to the
+weights the page uses (400–600 body, 700–800 headings). They are generated
+from Fontsource's variable files by `scripts/subset-fonts.sh` (needs `uvx`, or
+`FONTTOOLS` pointing at a fonttools command); using a weight or a character
+outside those ranges means widening it there and re-running it. They are
+referenced from `src/style.css` so Vite fingerprints them, and the headline
+face is preloaded from both HTML entries — keep that `href` pointing at the
+same file.
 
 The design is flat on purpose: no gradients, glows or gradient text. Colours
 are the slate tokens in `src/style.css`, and the two game accents are used for
