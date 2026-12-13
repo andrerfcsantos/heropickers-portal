@@ -15,7 +15,9 @@ sites and links out to them.
 - [Oxlint + Oxfmt](https://oxc.rs/), through `vp check`
 
 The page ships no JavaScript at all: the stylesheet is linked straight from the
-HTML entries, so Vite emits CSS and nothing else.
+HTML entries, so Vite emits CSS and nothing else, and a small plugin in
+`vite.config.ts` then inlines that CSS into each page as a `<style>` so the
+first paint does not wait on a second request.
 
 `vp build` emits a plain static site into `dist/` that can be served by any
 webserver. Deployment is to Cloudflare Workers static assets via

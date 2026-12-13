@@ -89,7 +89,11 @@ Tailwind CSS, built by Vite itself. That means `vp build` really is the build
 `404.html`, `src/style.css` and the two fonts in `src/fonts/`.
 
 There is no JavaScript, deliberately — both HTML entries link `src/style.css`
-directly, so the build emits a stylesheet and no bundle. Adding a script means
+directly, so the build emits a stylesheet and no bundle. The `inlineCss`
+plugin in `vite.config.ts` then swaps that `<link>` for a `<style>` with the
+same CSS in each built page and drops the CSS file, so `dist/` has no `.css`.
+Font `url()`s inside it stay absolute (`/assets/...`) because `base` is `/`;
+the plugin fails the build if one comes out relative. Adding a script means
 adding a `<script type="module">` entry back and accepting a JS payload on a
 page that currently needs none.
 
