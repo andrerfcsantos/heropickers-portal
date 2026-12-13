@@ -5,21 +5,24 @@
 @source "../index.html";
 @source "../404.html";
 
-/* Latin-only subsets of two variable fonts (SIL OFL, see fonts/OFL.txt).
+/* Latin-only subsets of two variable fonts (SIL OFL, see fonts/OFL.txt),
+   with the weight axis narrowed to what the page draws: 400 and 600 for the
+   body face, 700 and 800 for the headings. scripts/subset-fonts.sh rebuilds
+   them; a new weight outside these ranges needs a re-run there first.
    Referenced from here so Vite fingerprints them into /assets. */
 @font-face {
   font-family: "Sofia Sans";
-  src: url("./fonts/sofia-sans-latin-wght-normal.woff2") format("woff2");
-  font-weight: 1 1000;
+  src: url("./fonts/sofia-sans-latin-wght-400-600.woff2") format("woff2");
+  font-weight: 400 600;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
   font-family: "Sofia Sans Extra Condensed";
-  src: url("./fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2")
+  src: url("./fonts/sofia-sans-extra-condensed-latin-wght-700-800.woff2")
     format("woff2");
-  font-weight: 1 1000;
+  font-weight: 700 800;
   font-style: normal;
   font-display: swap;
 }
