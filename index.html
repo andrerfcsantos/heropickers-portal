@@ -38,8 +38,31 @@
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <link rel="preconnect" href="https://www.owheropicker.com" />
-    <link rel="preconnect" href="https://www.valorantpicker.com" />
+    <!-- Visitors click at most one picker, often after an eager preconnect's
+         idle socket has closed. DNS up front; the rules below do the rest. -->
+    <link rel="dns-prefetch" href="https://www.owheropicker.com" />
+    <link rel="dns-prefetch" href="https://www.valorantpicker.com" />
+
+    <!-- Prefetches a picker's HTML on hover (pointerdown on touch). Not a
+         prerender: Chromium won't prerender cross-site. Cross-site prefetch
+         is sent without cookies and skipped if the visitor has cookies for
+         that site, so it mostly helps first visits, and it fetches only the
+         document. JSON, not JavaScript; unsupported browsers ignore it. -->
+    <script type="speculationrules">
+      {
+        "prefetch": [
+          {
+            "where": {
+              "or": [
+                { "href_matches": "https://www.owheropicker.com/" },
+                { "href_matches": "https://www.valorantpicker.com/" }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ]
+      }
+    </script>
 
     <script type="application/ld+json">
       {

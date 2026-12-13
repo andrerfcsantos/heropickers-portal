@@ -95,7 +95,9 @@ same CSS in each built page and drops the CSS file, so `dist/` has no `.css`.
 Font `url()`s inside it stay absolute (`/assets/...`) because `base` is `/`;
 the plugin fails the build if one comes out relative. Adding a script means
 adding a `<script type="module">` entry back and accepting a JS payload on a
-page that currently needs none.
+page that currently needs none. The two non-module `<script>` blocks in
+`index.html` are data, not code: JSON-LD, and speculation rules that prefetch
+a picker's HTML when its link is hovered.
 
 Both HTML entries are listed in `vite.config.ts` under
 `build.rollupOptions.input`. A new page has to be added there or Vite will not
