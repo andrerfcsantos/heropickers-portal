@@ -19,9 +19,10 @@
 # fall back to system fonts if they are gone.
 #
 # Workers serves the pages at / and /404 and redirects /index.html and
-# /404.html there, so both spellings are listed. A miss answered with the 404
-# page matches no rule here and keeps the platform default (max-age=0,
-# must-revalidate), which is what a 404 should have.
+# /404.html there, so both spellings are listed. Rules match the requested
+# path, not the file served, so a miss answered with the 404 page keeps the
+# platform default (max-age=0, must-revalidate), which is what a 404 should
+# have, unless the missing path falls under /assets/* or /imgs/* above.
 /
   Cache-Control: public,max-age=3600,stale-while-revalidate=86400
 /index.html
